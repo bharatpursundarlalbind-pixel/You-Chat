@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { collection, limit, onSnapshot, query, where } from 'firebase/firestore';
 import { BrandMark } from '../components/BrandMark';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useToast } from '../contexts/ToastContext';
@@ -130,6 +131,13 @@ export function LinksPage() {
             <BrandMark size="sm" />
           </Link>
           <div className="flex items-center gap-2">
+            <PWAInstallButton variant="subtle" label="Install App" />
+            <Link
+              to="/apk"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              Get .APK
+            </Link>
             <button
               type="button"
               onClick={toggleTheme}

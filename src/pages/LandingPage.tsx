@@ -15,6 +15,7 @@ import {
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { BrandMark } from '../components/BrandMark';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { BRAND_ASSETS } from '../constants/assets';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -117,14 +118,17 @@ export function LandingPage() {
               <span>Desktop, Android &amp; iPhone Ready</span>
             </div>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-              {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-            </button>
+            <div className="flex items-center gap-2">
+              <PWAInstallButton variant="subtle" label="Install Mobile App" />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              >
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              </button>
+            </div>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 items-stretch">
@@ -133,11 +137,11 @@ export function LandingPage() {
                 className="font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]"
                 style={{ fontSize: 'clamp(2.25rem, 4vw, 3.65rem)', textWrap: 'balance' }}
               >
-                Private messaging and photo sharing, built for everyone you add.
+                Public mobile chat and photo sharing app, open for everyone.
               </h1>
 
               <p className="mt-5 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Open {siteSettings.siteName} on any phone or computer to send instant messages and photos. Choose an option below to enter the Admin Panel or register as a New User.
+                Install or open {siteSettings.siteName} on any Android phone, iPhone, or computer to send instant messages and photos publicly with anyone on the app. Choose Admin Panel or New User Register below.
               </p>
 
               {/* 2 Primary Access Options */}
@@ -295,7 +299,7 @@ export function LandingPage() {
                 <div className="space-y-6 divide-y divide-slate-200 dark:divide-slate-800">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                      01. Private 1-to-1 &amp; Group Conversations
+                      01. Public 1-to-1 &amp; Group Conversations
                     </h3>
                     <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                       Message anyone on {siteSettings.siteName} with instant replies, message search, unread counters, and emoji reactions.
@@ -419,6 +423,7 @@ export function LandingPage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <PWAInstallButton variant="primary" label="Install Mobile App" />
               <Link
                 to="/register"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold whitespace-nowrap shrink-0"
@@ -470,6 +475,9 @@ export function LandingPage() {
             </Link>
             <Link to="/links" className="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
               Links Hub
+            </Link>
+            <Link to="/apk" className="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+              Android APK
             </Link>
             <Link to="/forgot-password" className="hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
               Reset Password

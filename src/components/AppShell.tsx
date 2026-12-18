@@ -33,6 +33,7 @@ import {
 import type { Conversation, ConversationMember, Invitation, UserProfile } from '../types/chat';
 import { Avatar } from './Avatar';
 import { BrandMark } from './BrandMark';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface AppShellProps {
   conversations?: Conversation[];
@@ -325,6 +326,8 @@ export function AppShell({
               </Link>
             )}
 
+            <PWAInstallButton variant="rail" label="Install App" />
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -389,6 +392,9 @@ export function AppShell({
                 Messages
               </h2>
               <div className="flex items-center gap-1.5">
+                <div className="md:hidden">
+                  <PWAInstallButton variant="subtle" label="Install" />
+                </div>
                 {isAdmin ? (
                   <Link
                     to="/admin/users"

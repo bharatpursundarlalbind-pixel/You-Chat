@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { RequireAdmin, RequireAuth } from './components/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { ContactsPage } from './pages/ContactsPage';
+import { ApkBuilderPage } from './pages/ApkBuilderPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { GroupsPage } from './pages/GroupsPage';
@@ -36,6 +38,7 @@ export default function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/invite/:inviteId" element={<InvitePage />} />
                 <Route path="/links" element={<LinksPage />} />
+                <Route path="/apk" element={<ApkBuilderPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
                 <Route
@@ -139,6 +142,7 @@ export default function App() {
 
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
+              <OfflineIndicator />
             </BrowserRouter>
           </AuthProvider>
         </ToastProvider>

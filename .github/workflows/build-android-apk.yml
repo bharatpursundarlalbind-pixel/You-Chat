@@ -1,0 +1,105 @@
+name: Build Android APK (YOU CHAT)
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Public HTTPS URL of your hosted YOU CHAT site (e.g. https://your-app.vercel.app or https://your-app.netlify.app)'
+        required: true
+        type: string
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Prepare TWA config & Keystore
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+        run: |
+          CLEAN_URL="${SITE_URL%/}"
+          HOST="${CLEAN_URL#https://}"
+          HOST="${HOST#http://}"
+          HOST="${HOST%%/*}"
+
+          mkdir -p android-twa
+          keytool -genkeypair -v \
+            -keystore android-twa/android.keystore \
+            -alias youchat \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass youchat123 -keypass youchat123 \
+            -dname "CN=Sundar Lal Bind, OU=YOU CHAT, O=YOU CHAT, L=India, ST=UP, C=IN"
+
+          cat > android-twa/twa-manifest.json <<EOF
+          {
+            "packageId": "com.sundarlalbind.youchat",
+            "host": "$HOST",
+            "name": "YOU CHAT",
+            "launcherName": "YOU CHAT",
+            "display": "standalone",
+            "themeColor": "#070B14",
+            "themeColorDark": "#070B14",
+            "navigationColor": "#070B14",
+            "navigationColorDark": "#070B14",
+            "navigationDividerColor": "#070B14",
+            "navigationDividerColorDark": "#070B14",
+            "backgroundColor": "#070B14",
+            "enableNotifications": true,
+            "startUrl": "/",
+            "iconUrl": "$CLEAN_URL/pwa-512x512.png",
+            "maskableIconUrl": "$CLEAN_URL/pwa-maskable-512x512.png",
+            "splashScreenFadeOutDuration": 300,
+            "signingKey": {
+              "path": "./android.keystore",
+              "alias": "youchat"
+            },
+            "appVersionName": "1.0.0",
+            "appVersionCode": 1,
+            "shortcuts": [],
+            "generatorApp": "bubblewrap-cli",
+            "webManifestUrl": "$CLEAN_URL/manifest.webmanifest",
+            "fallbackType": "customtabs",
+            "features": {},
+            "orientation": "portrait",
+            "isChromeOSOnly": false,
+            "isMetaQuest": false,
+            "enableSiteSettingsShortcut": true,
+            "minSdkVersion": 21
+          }
+          EOF
+
+      - name: Generate Android project & Build APK
+        working-directory: android-twa
+        run: |
+          yes | bubblewrap update --manifest twa-manifest.json || true
+          bubblewrap build --skipPwaValidation \
+            --signingKeyPath ./android.keystore \
+            --signingKeyAlias youchat \
+            --ksPassword youchat123 \
+            --keyPassword youchat123
+
+      - name: Upload YOU CHAT APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YOU-CHAT-Android-APK
+          path: android-twa/*.apk
+          if-no-files-found: error

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ycGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#070B14" />
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#ycGrad)" />
+  <path
+    d="M36 42C36 37.5817 39.5817 34 44 34H84C88.4183 34 92 37.5817 92 42V72C92 76.4183 88.4183 80 84 80H56L40 94V80H44C39.5817 80 36 76.4183 36 72V42Z"
+    fill="#FFFFFF"
+  />
+  <circle cx="52" cy="57" r="4.5" fill="#2563EB" />
+  <circle cx="64" cy="57" r="4.5" fill="#4F46E5" />
+  <circle cx="76" cy="57" r="4.5" fill="#7C3AED" />
+</svg>
