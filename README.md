@@ -1,11 +1,38 @@
-<div align="center">
+# YOU CHAT — Connect. Chat. Share.
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Modern real-time messaging platform with private 1-to-1 conversations, permissioned group channels, validated file sharing, 9-category emoji picker, notifications, Light/Dark themes, and a dedicated Admin Console.
 
-  <h1>Built with AI Studio</h2>
+## Architecture & Security
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4, React Router, Lucide Icons
+- **Authentication**: Firebase Authentication (Google Sign-In + Email/Password with Email Verification & Password Recovery)
+- **Real-Time Database**: Cloud Firestore (Enterprise Edition) with live `onSnapshot` listeners
+- **Security Rules**: Enforced in `firestore.rules` (PII isolation via `/profiles` and `/profilePrivate`, member-gated conversations & messages, immutable timestamps, strict field allowlists, and verified admin RBAC)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Installation & Local Development
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Ensure `firebase-applet-config.json` is configured in the project root.
+3. Start the development server on port 3000:
+   ```bash
+   npm run dev
+   ```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Enabling Email/Password Sign-In (Optional)
+Google Sign-In works immediately out of the box. To also enable Email/Password registration and login in Firebase:
+1. Open the Firebase Console for your project.
+2. Navigate to **Authentication -> Sign-in method**.
+3. Enable **Email/Password** and save.
 
-</div>
+## Building & Deploying
+1. Lint TypeScript and security rules:
+   ```bash
+   npm run lint
+   npx eslint firestore.rules
+   ```
+2. Build production bundle:
+   ```bash
+   npm run build
+   ```
+3. Deploy `firestore.rules` via Firebase CLI (`firebase deploy --only firestore:rules`) or AI Studio Firebase provisioning, then publish the application.

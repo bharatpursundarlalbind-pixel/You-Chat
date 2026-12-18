@@ -1,0 +1,6 @@
+{
+  "name": "YOU CHAT",
+  "description": "Connect. Chat. Share. A real-time messaging platform with private conversations, group channels, media sharing, and moderation tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
